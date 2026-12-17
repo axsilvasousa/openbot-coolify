@@ -10,4 +10,4 @@ Config para rodar openbot dentro do coolify
 6 - Não adicione domínio nem portas.
 
 Deploy e depois rode o login no terminal do container:
-```sh docker exec -it <container-openbot> openbot login```
+```docker exec -it <container-openbot> openbot login```
