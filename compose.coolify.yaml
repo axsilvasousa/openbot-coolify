@@ -1,0 +1,23 @@
+# Variante do compose.yaml para deploy no Coolify — somente o OpenBot.
+#
+# O OpenBot não precisa de banco externo: o estado (SQLite, keyring, sessões e
+# workspaces dos agentes) fica no volume openbot-data, montado em /data.
+# Sem os serviços de Postgres, os agentes não recebem DATABASE_URL/TEST_DATABASE_URL.
+#
+# No Coolify, use como Docker Compose Application (Git) e mantenha no mesmo
+# repositório: compose.coolify.yaml e seccomp.json.
+# Não publique portas nem configure domínio: o OpenBot só faz conexões de saída.
+services:
+  openbot:
+    image: ghcr.io/nightly-labs/openbot:v0.82.0
+    restart: unless-stopped
+    security_opt:
+      - seccomp=./seccomp.json
+      - no-new-privileges:true
+    shm_size: 1g
+    stop_grace_period: 60s
+    volumes:
+      - openbot-data:/data
+
+volumes:
+  openbot-data:
